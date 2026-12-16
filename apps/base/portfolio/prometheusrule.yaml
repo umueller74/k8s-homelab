@@ -28,5 +28,8 @@ spec:
             summary: Portfolio data is older than 36 hours
             description: >-
               The fetcher on raspi2 has not delivered data. Check
-              `systemctl status portfolio-fetcher` there; if the log says the
+              `journalctl -u portfolio-fetcher -n 30` there. If the log says the
               token was rejected, log in again with `hermes mcp login scalable`.
+              If it shows an `ImportError`, a Hermes update broke the fetcher:
+              fix `fetcher/auth_hermes.py` in portfolio-dashboard; a new login
+              does not help.
